@@ -2,41 +2,58 @@ package project.product.management.service;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import project.product.management.entity.Product;
+import project.product.management.repository.ProductRepository;
 
 @Service
 public class ProductServiceImplementation implements ProductService{
 
+
+	ProductRepository repo;
+	
+	public ProductServiceImplementation(ProductRepository repo) {
+		super();
+		this.repo = repo;
+	}
+
 	@Override
 	public String addProduct(Product prod) {
-		// TODO Auto-generated method stub
-		return null;
+
+		repo.save(prod);
+		
+		return "Product added successfully";
 	}
 
 	@Override
 	public String updateProduct(Product prod) {
-		// TODO Auto-generated method stub
-		return null;
+
+		repo.save(prod);
+		
+		return "Product Updated Successfully";
 	}
 
 	@Override
 	public String deleteProduct(Long prodId) {
-		// TODO Auto-generated method stub
-		return null;
+
+		repo.deleteById(prodId);
+		return "Product Deleted Successfully";
 	}
 
 	@Override
 	public Product viewProduct(Long prodId) {
-		// TODO Auto-generated method stub
-		return null;
+
+		return repo.findById(prodId).get();
+	
 	}
 
 	@Override
 	public List<Product> viewAlleProducts() {
-		// TODO Auto-generated method stub
-		return null;
+
+		
+		return repo.findAll();
 	}
 
 }
