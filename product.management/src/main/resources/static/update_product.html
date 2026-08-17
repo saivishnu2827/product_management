@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Update Product</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #eef2ff, #dbeafe);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 30px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Update Product</h1>
+
+    <div class="form-card">
+
+        <form id="updateForm">
+
+            <label>Product ID</label>
+            <input type="number" id="id" required>
+
+            <label>Product Name</label>
+            <input type="text" id="name" required>
+
+            <label>Description</label>
+            <input type="text" id="description" required>
+
+            <label>Price</label>
+            <input type="number" id="price" required>
+
+            <label>Photo URL</label>
+            <input type="text" id="photoUrl">
+
+            <button type="submit">
+                Update Product
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+    <a href="/product_management.html" class="back">
+        ← Back to Product Management
+    </a>
+
+</div>
+
+<script>
+
+document.getElementById("updateForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const product = {
+        id: Number(document.getElementById("id").value),
+        name: document.getElementById("name").value,
+        description: document.getElementById("description").value,
+        price: Number(document.getElementById("price").value),
+        photoUrl: document.getElementById("photoUrl").value
+    };
+
+    try {
+
+        const response = await fetch("/updateProduct", {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(product)
+        });
+
+        const message = document.getElementById("message");
+
+        if (!response.ok) {
+            throw new Error("Unable to update product");
+        }
+
+        const result = await response.text();
+
+        message.innerText = result;
+        message.style.color = "green";
+
+    } catch (error) {
+
+        document.getElementById("message").innerText =
+            "Error: " + error.message;
+
+        document.getElementById("message").style.color = "red";
+    }
+
+});
+
+</script>
+
+</body>
+</html>

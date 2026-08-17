@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Product</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #fff1f2, #fee2e2);
+            min-height: 100vh;
+            padding: 50px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        h1 {
+            color: #991b1b;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Delete Product</h1>
+
+        <p>Enter the Product ID to delete.</p>
+
+        <input type="number" id="productId" placeholder="Product ID" required>
+
+        <button onclick="deleteProduct()">
+            Delete Product
+        </button>
+
+        <p id="message"></p>
+
+        <a href="/product_management.html" class="back">
+            ← Back to Product Management
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+async function deleteProduct() {
+
+    const id = document.getElementById("productId").value;
+
+    if (!id) {
+        alert("Please enter Product ID");
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/deleteProduct/" + id, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to delete product");
+        }
+
+        const result = await response.text();
+
+        document.getElementById("message").innerText = result;
+        document.getElementById("message").style.color = "green";
+
+    } catch (error) {
+
+        document.getElementById("message").innerText =
+            "Error: " + error.message;
+
+        document.getElementById("message").style.color = "red";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef3f8, #dfe8f3);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(90deg, #071a3d, #12356f);
+            color: white;
+            padding: 28px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .container {
+            min-height: calc(100vh - 90px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-card {
+            width: 500px;
+            background: white;
+            padding: 50px 45px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .welcome-card h2 {
+            color: #17263c;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-card p {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1769e0;
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0d52b8;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Admin Dashboard</h1>
+</header>
+
+<div class="container">
+
+    <div class="welcome-card">
+
+        <h2>Welcome Admin</h2>
+
+        <p>
+            Click below to open Product Management and
+            access all services like add product, update
+            product, delete product, search product, and
+            view all products.
+        </p>
+
+        <a class="btn" href="product_management.html">
+            Product Management
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
