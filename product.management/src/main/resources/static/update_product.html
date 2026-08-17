@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+
     <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Update Product</title>
 
     <style>
+
         * {
             box-sizing: border-box;
             font-family: Arial, sans-serif;
@@ -12,15 +18,22 @@
 
         body {
             margin: 0;
-            background: linear-gradient(135deg, #eef2ff, #dbeafe);
             min-height: 100vh;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
             padding: 40px;
         }
 
         .container {
             width: 90%;
-            max-width: 600px;
+            max-width: 700px;
             margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
         }
 
         h1 {
@@ -29,16 +42,9 @@
             margin-bottom: 30px;
         }
 
-        .form-card {
-            background: white;
-            padding: 35px;
-            border-radius: 18px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-        }
-
         label {
             display: block;
-            margin-top: 15px;
+            margin-top: 18px;
             margin-bottom: 7px;
             font-weight: bold;
             color: #333;
@@ -52,10 +58,15 @@
             font-size: 15px;
         }
 
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
         button {
             width: 100%;
-            margin-top: 25px;
             padding: 13px;
+            margin-top: 20px;
             border: none;
             border-radius: 8px;
             background: #2563eb;
@@ -67,6 +78,22 @@
 
         button:hover {
             background: #1d4ed8;
+        }
+
+        .load-btn {
+            background: #1769e0;
+        }
+
+        .load-btn:hover {
+            background: #0d52b8;
+        }
+
+        .update-btn {
+            background: #167a34;
+        }
+
+        .update-btn:hover {
+            background: #125f29;
         }
 
         .back {
@@ -83,96 +110,342 @@
             margin-top: 20px;
             font-weight: bold;
         }
+
+        .preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .preview img {
+            max-width: 250px;
+            max-height: 200px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 5px;
+        }
+
     </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-    <h1>Update Product</h1>
+    <div class="card">
 
-    <div class="form-card">
+        <h1>Update Product</h1>
 
-        <form id="updateForm">
+        <!-- PRODUCT ID -->
 
-            <label>Product ID</label>
-            <input type="number" id="id" required>
+        <label>Product ID</label>
 
-            <label>Product Name</label>
-            <input type="text" id="name" required>
+        <input
+            type="number"
+            id="productId"
+            placeholder="Enter Product ID">
 
-            <label>Description</label>
-            <input type="text" id="description" required>
+        <button
+            type="button"
+            class="load-btn"
+            onclick="loadProduct()">
 
-            <label>Price</label>
-            <input type="number" id="price" required>
+            Load Product
 
-            <label>Photo URL</label>
-            <input type="text" id="photoUrl">
+        </button>
 
-            <button type="submit">
-                Update Product
-            </button>
 
-        </form>
+        <!-- NAME -->
+
+        <label>Name</label>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Product Name">
+
+
+        <!-- DESCRIPTION -->
+
+        <label>Description</label>
+
+        <input
+            type="text"
+            id="description"
+            placeholder="Product Description">
+
+
+        <!-- PRICE -->
+
+        <label>Price</label>
+
+        <input
+            type="number"
+            id="price"
+            placeholder="Product Price">
+
+
+        <!-- PHOTO URL -->
+
+        <label>Product Photo URL</label>
+
+        <input
+            type="text"
+            id="photoUrl"
+            placeholder="Product Photo URL">
+
+
+        <!-- PHOTO PREVIEW -->
+
+        <label>Product Preview</label>
+
+        <div class="preview">
+
+            <img
+                id="photoPreview"
+                src=""
+                alt="Product Preview"
+                style="display:none;">
+
+        </div>
+
+
+        <!-- UPDATE -->
+
+        <button
+            type="button"
+            class="update-btn"
+            onclick="updateProduct()">
+
+            Update Product
+
+        </button>
+
 
         <p id="message"></p>
 
-    </div>
 
-    <a href="/product_management.html" class="back">
-        ← Back to Product Management
-    </a>
+        <a
+            href="/product_management.html"
+            class="back">
+
+            ← Back to Product Management
+
+        </a>
+
+    </div>
 
 </div>
 
+
 <script>
 
-document.getElementById("updateForm").addEventListener("submit", async function(event) {
 
-    event.preventDefault();
+async function loadProduct() {
 
-    const product = {
-        id: Number(document.getElementById("id").value),
-        name: document.getElementById("name").value,
-        description: document.getElementById("description").value,
-        price: Number(document.getElementById("price").value),
-        photoUrl: document.getElementById("photoUrl").value
-    };
+    const id = document.getElementById("productId").value;
+
+    if (!id) {
+
+        alert("Please enter Product ID");
+
+        return;
+    }
+
 
     try {
 
-        const response = await fetch("/updateProduct", {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(product)
-        });
+        const response = await fetch("/viewProduct/" + id);
 
-        const message = document.getElementById("message");
 
         if (!response.ok) {
-            throw new Error("Unable to update product");
+
+            throw new Error("Product not found");
+
         }
 
-        const result = await response.text();
 
-        message.innerText = result;
-        message.style.color = "green";
+        const product = await response.json();
+
+
+        /*
+         * Existing values are loaded into the form.
+         */
+
+        document.getElementById("name").value =
+            product.name || "";
+
+        document.getElementById("description").value =
+            product.description || "";
+
+        document.getElementById("price").value =
+            product.price || "";
+
+        document.getElementById("photoUrl").value =
+            product.photoUrl || "";
+
+
+        /*
+         * Show existing product photo.
+         */
+
+        showPhoto(product.photoUrl);
+
+
+        document.getElementById("message").innerText =
+            "Product loaded successfully";
+
+        document.getElementById("message").style.color =
+            "green";
+
 
     } catch (error) {
 
         document.getElementById("message").innerText =
-            "Error: " + error.message;
+            error.message;
 
-        document.getElementById("message").style.color = "red";
+        document.getElementById("message").style.color =
+            "red";
+
     }
 
-});
+}
+
+
+
+function showPhoto(url) {
+
+    const preview =
+        document.getElementById("photoPreview");
+
+
+    if (url && url.trim() !== "") {
+
+        preview.src = url;
+
+        preview.style.display = "inline-block";
+
+    } else {
+
+        preview.src = "";
+
+        preview.style.display = "none";
+
+    }
+
+}
+
+
+
+document.getElementById("photoUrl").addEventListener(
+    "input",
+    function () {
+
+        showPhoto(this.value);
+
+    }
+);
+
+
+
+async function updateProduct() {
+
+    const id =
+        document.getElementById("productId").value;
+
+    const name =
+        document.getElementById("name").value;
+
+    const description =
+        document.getElementById("description").value;
+
+    const price =
+        document.getElementById("price").value;
+
+    const photoUrl =
+        document.getElementById("photoUrl").value;
+
+
+    if (!id) {
+
+        alert("Please enter Product ID");
+
+        return;
+
+    }
+
+
+    /*
+     * All loaded values are sent.
+     * Therefore old values won't become empty.
+     */
+
+    const product = {
+
+        id: Number(id),
+
+        name: name,
+
+        description: description,
+
+        price: Number(price),
+
+        photoUrl: photoUrl
+
+    };
+
+
+    try {
+
+        const response = await fetch("/updateProduct", {
+
+            method: "PATCH",
+
+            headers: {
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify(product)
+
+        });
+
+
+        const result = await response.text();
+
+
+        if (!response.ok) {
+
+            throw new Error(result);
+
+        }
+
+
+        document.getElementById("message").innerText =
+            result;
+
+        document.getElementById("message").style.color =
+            "green";
+
+
+    } catch (error) {
+
+        document.getElementById("message").innerText =
+            "Unable to update product";
+
+        document.getElementById("message").style.color =
+            "red";
+
+        console.error(error);
+
+    }
+
+}
+
 
 </script>
 
 </body>
+
 </html>

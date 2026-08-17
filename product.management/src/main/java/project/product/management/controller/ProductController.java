@@ -10,57 +10,41 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import project.product.management.dto.ProductRequestDto;
 import project.product.management.entity.Product;
 import project.product.management.service.ProductService;
 
 @RestController
 public class ProductController {
 
-	ProductService service;
+    private final ProductService service;
 
-	public ProductController(ProductService service) {
-		super();
-		this.service = service;
-	}
-	
-	
-	
-	
-	@PostMapping("/addProduct")
-	public String addProduct(@RequestBody Product prod) {
-		return service.addProduct(prod);
-	}
+    public ProductController(ProductService service) {
+        this.service = service;
+    }
 
-	
-	@PatchMapping("/updateProduct")
-	public String updateProduct(@RequestBody Product prod) {
-		return service.updateProduct(prod);
-	}
+    @PostMapping("/addProduct")
+    public String addProduct(@RequestBody ProductRequestDto prod) {
+        return service.addProduct(prod);
+    }
 
-	@DeleteMapping("/deleteProduct/{prodId}")
-	public String deleteProduct(@PathVariable Long prodId) {
+    @PatchMapping("/updateProduct")
+    public String updateProduct(@RequestBody Product prod) {
+        return service.updateProduct(prod);
+    }
 
+    @DeleteMapping("/deleteProduct/{prodId}")
+    public String deleteProduct(@PathVariable Long prodId) {
+        return service.deleteProduct(prodId);
+    }
 
-		return service.deleteProduct(prodId);
-	}
+    @GetMapping("/viewProduct/{prodId}")
+    public Product viewProduct(@PathVariable Long prodId) {
+        return service.viewProduct(prodId);
+    }
 
-
-	@GetMapping("/viewProduct/{prodId}")
-	public Product viewProduct(@PathVariable Long prodId) {
-
-		return service.viewProduct(prodId);
-	
-	}
-
-
-	@GetMapping("/viewAlleProduct")
-	public List<Product> viewAlleProducts() {
-		
-		return service.viewAlleProducts();
-	}
-	
-	
-	
-	
-	
+    @GetMapping("/viewAlleProduct")
+    public List<Product> viewAlleProducts() {
+        return service.viewAlleProducts();
+    }
 }
